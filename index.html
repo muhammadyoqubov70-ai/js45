@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecobazar - Organic eCommerce</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="sytle.css" />
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="inner">
+        <div>
+          <i class="ti ti-map-pin" style="font-size: 13px"></i> Store Location:
+          Lincoln-344, Illinois, Chicago, USA
+        </div>
+        <div>
+          <a href="#">My Account</a>
+          <a href="#">Sign In / Sign Up</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+      <div class="inner">
+        <div class="logo"><i class="ti ti-leaf"></i> Ecobazar</div>
+        <div class="search-bar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for products..."
+          />
+          <button onclick="doSearch()">
+            <i class="ti ti-search"></i> Search
+          </button>
+        </div>
+        <div class="header-icons">
+          <div class="icon-btn" onclick="toggleWishlist()" title="Wishlist">
+            <div style="position: relative">
+              <i class="ti ti-heart"></i
+              ><span class="badge" id="wishBadge">0</span>
+            </div>
+          </div>
+          <div class="icon-btn" onclick="toggleCart()" title="Cart">
+            <div style="position: relative">
+              <i class="ti ti-shopping-cart"></i
+              ><span class="badge" id="cartBadge">0</span>
+            </div>
+            <span class="cart-total-label"
+              >$<span id="cartTotalHeader">0.00</span></span
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+      <div class="inner">
+        <a href="#" class="active" onclick="showPage('home', this)">Home</a>
+        <a href="#" onclick="showPage('shop', this)">Shop</a>
+        <a href="#" onclick="showPage('cart-table', this)">Cart</a>
+        <a href="#">Help</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <div class="phone-nav">
+          <i class="ti ti-phone" style="font-size: 14px"></i> (246) 669-6542
+        </div>
+      </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="page-home">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="inner">
+          <div class="hero-text">
+            <div class="tag">BEST DEALS</div>
+            <h1>Sale of the <span>Month</span></h1>
+            <div class="countdown">
+              <div class="cd-item">
+                <span class="num" id="cdH">00</span>
+                <div class="lbl">Hours</div>
+              </div>
+              <div class="cd-item">
+                <span class="num" id="cdM">00</span>
+                <div class="lbl">Mins</div>
+              </div>
+              <div class="cd-item">
+                <span class="num" id="cdS">00</span>
+                <div class="lbl">Secs</div>
+              </div>
+              <div class="cd-item">
+                <span class="num" id="cdD">00</span>
+                <div class="lbl">Days</div>
+              </div>
+            </div>
+            <p>Fresh organic vegetables & fruits delivered to your door.</p>
+            <button
+              class="btn-shop"
+              onclick="
+                document
+                  .getElementById('productsSection')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              Shop Now <i class="ti ti-arrow-right"></i>
+            </button>
+          </div>
+          <div class="hero-right">
+            <img
+              src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop"
+              alt="Fresh Vegetables"
+            />
+            <div class="hero-discount">
+              <small>UP TO</small>56%<small>OFF</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="cats-bar">
+        <div class="inner">
+          <div class="cat-pill active" onclick="filterCat('All', this)">
+            All
+          </div>
+          <div class="cat-pill" onclick="filterCat('Vegetables', this)">
+            Vegetables
+          </div>
+          <div class="cat-pill" onclick="filterCat('Fruits', this)">Fruits</div>
+          <div class="cat-pill" onclick="filterCat('Herbs', this)">Herbs</div>
+          <div class="cat-pill" onclick="filterCat('Meat & Fish', this)">
+            Meat & Fish
+          </div>
+          <div class="cat-pill" onclick="filterCat('Dairy', this)">Dairy</div>
+          <div class="cat-pill" onclick="filterCat('Bakery', this)">Bakery</div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="products-section" id="productsSection">
+        <div class="section-title">
+          <h2>Fresh Products</h2>
+          <a href="#">View All <i class="ti ti-arrow-right"></i></a>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+      <!-- NEWSLETTER -->
+      <div class="newsletter">
+        <div class="inner">
+          <h2>Subscribe to Our Newsletter</h2>
+          <p>
+            Get the latest deals, recipes and seasonal offers straight to your
+            inbox.
+          </p>
+          <form onsubmit="subNews(event)">
+            <input type="email" placeholder="Your email address" required />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer>
+        <div class="inner">
+          <div>
+            <div class="logo-f"><i class="ti ti-leaf"></i> Ecobazar</div>
+            <p>
+              Maecenas volutpat, diam enim sagittis quam, id porta quam. Sed id
+              dolor consectetur fermentum nibh volutpat lorem.
+            </p>
+            <div class="f-contact" style="margin-top: 14px">
+              <i class="ti ti-phone"></i>(206) 555-0104
+            </div>
+            <div class="f-contact">
+              <i class="ti ti-mail"></i>Proxy@gmail.com
+            </div>
+            <div class="social">
+              <a href="#"><i class="ti ti-brand-facebook"></i></a>
+              <a href="#"><i class="ti ti-brand-twitter"></i></a>
+              <a href="#"><i class="ti ti-brand-pinterest"></i></a>
+              <a href="#"><i class="ti ti-brand-instagram"></i></a>
+            </div>
+          </div>
+          <div>
+            <h4>My Account</h4>
+            <ul>
+              <li><a href="#">My Account</a></li>
+              <li><a href="#">Order History</a></li>
+              <li><a href="#">Shopping Cart</a></li>
+              <li><a href="#">Wishlist</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Helps</h4>
+            <ul>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Terms & Condition</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Track Order</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Categories</h4>
+            <ul>
+              <li><a href="#">Fruit & Vegetables</a></li>
+              <li><a href="#">Meat & Fish</a></li>
+              <li><a href="#">Bread & Bakery</a></li>
+              <li><a href="#">Beauty & Health</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="f-bottom">
+          <div>Ecobazar eCommerce &copy; 2024. All Rights Reserved</div>
+          <div class="pay-icons">
+            <i class="ti ti-credit-card"></i><i class="ti ti-brand-paypal"></i
+            ><i class="ti ti-credit-card-pay"></i>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- end page-home -->
+
+    <!-- CART TABLE PAGE -->
+    <div
+      id="page-cart-table"
+      style="display: none; min-height: 80vh; padding: 30px 0"
+    >
+      <div style="max-width: 1200px; margin: auto; padding: 0 20px">
+        <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 20px">
+          Shopping Cart
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 50px"></th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th style="width: 40px"></th>
+              </tr>
+            </thead>
+            <tbody id="cartTableBody"></tbody>
+          </table>
+          <div class="cart-table-footer">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <div class="coupon-row">
+                <input type="text" placeholder="Coupon code" id="couponInput" />
+                <button onclick="applyCoupon()">Apply Coupon</button>
+              </div>
+              <button class="update-btn" onclick="renderCartTable()">
+                <i
+                  class="ti ti-refresh"
+                  style="font-size: 14px; vertical-align: -2px"
+                ></i>
+                Update Cart
+              </button>
+            </div>
+            <a
+              href="#"
+              onclick="
+                showPage('home');
+                return false;
+              "
+              style="
+                color: #20b526;
+                font-size: 13px;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+              "
+            >
+              <i class="ti ti-arrow-left" style="font-size: 14px"></i> Continue
+              Shopping
+            </a>
+          </div>
+        </div>
+        <div class="cart-summary-box">
+          <h3>Cart Totals</h3>
+          <div class="cs-row">
+            <span>Subtotal</span><span id="csSubtotal">$0.00</span>
+          </div>
+          <div class="cs-row">
+            <span>Shipping</span><span style="color: #20b526">Free</span>
+          </div>
+          <div class="cs-row">
+            <span>Discount</span><span id="csDiscount">$0.00</span>
+          </div>
+          <div class="cs-row total">
+            <span>Total</span><span id="csTotal">$0.00</span>
+          </div>
+          <button class="cs-checkout" onclick="checkout()">
+            <i class="ti ti-credit-card"></i> Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3><i class="ti ti-shopping-cart"></i> Shopping Cart</h3>
+        <button class="cart-close" onclick="toggleCart()">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter" style="display: none">
+        <div class="cart-subtotal">
+          <span>Subtotal (<span id="cartCount2">0</span> items)</span
+          ><span>$<span id="cartSubSidebar">0.00</span></span>
+        </div>
+        <div class="cart-total-row">
+          <span>Total</span
+          ><span>$<span id="cartTotalSidebar">0.00</span></span>
+        </div>
+        <button
+          class="view-cart-btn"
+          onclick="
+            closeAll();
+            showPage('cart-table');
+          "
+        >
+          <i
+            class="ti ti-shopping-cart"
+            style="font-size: 14px; vertical-align: -2px"
+          ></i>
+          View Cart
+        </button>
+        <button class="checkout-btn" onclick="checkout()">
+          <i class="ti ti-credit-card"></i> Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal" id="modal">
+      <div class="modal-box">
+        <div class="modal-inner">
+          <div class="modal-imgs">
+            <img class="modal-main-img" id="modalMainImg" src="" alt="" />
+            <div class="modal-thumbs" id="modalThumbs"></div>
+          </div>
+          <div class="modal-info">
+            <button class="modal-close-btn" onclick="closeModal()">
+              <i class="ti ti-x"></i>
+            </button>
+            <div class="modal-name" id="modalName"></div>
+            <div class="modal-rating">
+              <span class="stars" id="modalStars"></span>
+              <span id="modalReviews"></span>
+            </div>
+            <div class="modal-price-row">
+              <span class="m-price" id="modalPrice"></span>
+              <span class="m-old" id="modalOldPrice"></span>
+              <span
+                class="m-sale-badge"
+                id="modalSaleBadge"
+                style="display: none"
+              ></span>
+            </div>
+            <div class="modal-desc" id="modalDesc"></div>
+            <div class="share-row">
+              <span>Share:</span>
+              <a href="#" class="share-btn"
+                ><i class="ti ti-brand-facebook"></i
+              ></a>
+              <a href="#" class="share-btn"
+                ><i class="ti ti-brand-twitter"></i
+              ></a>
+              <a href="#" class="share-btn"
+                ><i class="ti ti-brand-pinterest"></i
+              ></a>
+              <a href="#" class="share-btn"
+                ><i class="ti ti-brand-instagram"></i
+              ></a>
+            </div>
+            <div class="modal-meta-row">
+              Category: <span id="modalCat"></span>
+            </div>
+            <div class="modal-meta-row" style="margin-bottom: 0">
+              Tags: <span id="modalTagsInline"></span>
+            </div>
+            <div class="qty-add-row">
+              <div class="qty-ctrl">
+                <button onclick="changeQty(-1)">−</button>
+                <input type="number" id="modalQty" value="1" min="1" max="99" />
+                <button onclick="changeQty(1)">+</button>
+              </div>
+              <button class="m-add-btn" onclick="addFromModal()">
+                <i class="ti ti-shopping-cart"></i> Add to Cart
+              </button>
+              <button
+                class="m-wish-btn"
+                onclick="wishFromModal()"
+                id="modalWishBtn"
+                title="Add to Wishlist"
+              >
+                <i class="ti ti-heart"></i>
+              </button>
+            </div>
+            <div class="modal-tags" id="modalTags"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <i class="ti ti-check"></i><span id="toastMsg">Added to cart!</span>
+    </div>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "Red Chili",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Farm Fresh",
+          stars: 4,
+          reviews: 128,
+          desc: "Fresh red chili peppers, perfect for adding heat and flavor to any dish. Organically grown without pesticides.",
+          tags: ["Spicy", "Organic", "Hot"],
+          badge: null,
+        },
+        {
+          id: 2,
+          name: "Big Potato",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Green Valley",
+          stars: 4,
+          reviews: 95,
+          desc: "Premium quality potatoes, great for baking, boiling, or frying. Rich in potassium and fiber.",
+          tags: ["Fresh", "Organic", "Healthy"],
+          badge: null,
+        },
+        {
+          id: 3,
+          name: "Chinese Cabbage",
+          price: 17.28,
+          oldPrice: 43,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Organic Plus",
+          stars: 5,
+          reviews: 3,
+          desc: "Crisp and nutritious Chinese cabbage, ideal for salads, stir-fries, and soups.",
+          tags: ["Vegetables", "Healthy", "Chinese", "Cabbage"],
+          badge: "Save",
+        },
+        {
+          id: 4,
+          name: "Lady's Finger",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Farm Fresh",
+          stars: 4,
+          reviews: 67,
+          desc: "Fresh okra (lady's finger), tender and delicious. Great for curries and stews.",
+          tags: ["Fresh", "Healthy", "Organic"],
+          badge: null,
+        },
+        {
+          id: 5,
+          name: "Red Tomato",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Tomato King",
+          stars: 5,
+          reviews: 210,
+          desc: "Juicy, ripe red tomatoes packed with lycopene and vitamins. Perfect for salads, sauces, and cooking.",
+          tags: ["Organic", "Juicy", "Vitamins"],
+          badge: null,
+        },
+        {
+          id: 6,
+          name: "Eggplant",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Green Valley",
+          stars: 4,
+          reviews: 82,
+          desc: "Fresh purple eggplant with smooth skin and tender flesh. Great for grilling, roasting, and curries.",
+          tags: ["Fresh", "Organic", "Purple"],
+          badge: null,
+        },
+        {
+          id: 7,
+          name: "Fresh Cauliflower",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Organic Plus",
+          stars: 4,
+          reviews: 54,
+          desc: "White, firm cauliflower heads, excellent for steaming, roasting, or making cauliflower rice.",
+          tags: ["White", "Fresh", "Healthy"],
+          badge: null,
+        },
+        {
+          id: 8,
+          name: "Green Apple",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Fruits",
+          brand: "Apple Farm",
+          stars: 5,
+          reviews: 187,
+          desc: "Crisp and tart green apples, perfect for snacking, baking, or juicing. Rich in fiber and antioxidants.",
+          tags: ["Fruit", "Crispy", "Healthy"],
+          badge: null,
+        },
+        {
+          id: 9,
+          name: "Fresh Mango",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Fruits",
+          brand: "Mango World",
+          stars: 5,
+          reviews: 320,
+          desc: "Sweet and juicy tropical mangoes at peak ripeness. Rich in vitamins A and C.",
+          tags: ["Tropical", "Sweet", "Juicy"],
+          badge: null,
+        },
+        {
+          id: 10,
+          name: "Green Capsicum",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Farm Fresh",
+          stars: 4,
+          reviews: 73,
+          desc: "Crunchy green bell peppers, great for salads, stir-fries, and stuffing. Rich in vitamin C.",
+          tags: ["Fresh", "Crunchy", "Vitamins"],
+          badge: null,
+        },
+        {
+          id: 11,
+          name: "Green Chili",
+          price: 14.99,
+          oldPrice: 19.99,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Spice Garden",
+          stars: 4,
+          reviews: 91,
+          desc: "Fresh green chilis for that perfect kick in your meals. Great for chutneys and curries.",
+          tags: ["Spicy", "Green", "Hot"],
+          badge: "Sale 10%",
+        },
+        {
+          id: 12,
+          name: "Green Cucumber",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Fresh Farms",
+          stars: 4,
+          reviews: 145,
+          desc: "Cool and refreshing cucumbers, perfect for salads, pickling, or just snacking.",
+          tags: ["Fresh", "Cooling", "Hydrating"],
+          badge: null,
+        },
+        {
+          id: 13,
+          name: "Fresh Broccoli",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Organic Plus",
+          stars: 4,
+          reviews: 38,
+          desc: "Nutritious fresh broccoli heads, packed with vitamins and minerals.",
+          tags: ["Organic", "Fresh", "Healthy"],
+          badge: null,
+        },
+        {
+          id: 14,
+          name: "Green Lettuce",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Green Valley",
+          stars: 4,
+          reviews: 29,
+          desc: "Tender fresh lettuce heads for perfect salads. Washed and ready to eat.",
+          tags: ["Salad", "Green", "Fresh"],
+          badge: null,
+        },
+        {
+          id: 15,
+          name: "Sweet Corn",
+          price: 12.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Farm Fresh",
+          stars: 4,
+          reviews: 56,
+          desc: "Sweet, tender corn cobs, perfect for grilling, boiling, or roasting.",
+          tags: ["Sweet", "Fresh", "Corn"],
+          badge: null,
+        },
+        {
+          id: 16,
+          name: "Red Bell Pepper",
+          price: 14.99,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop",
+          category: "Vegetables",
+          brand: "Farm Fresh",
+          stars: 5,
+          reviews: 112,
+          desc: "Vibrant red bell peppers full of sweetness. Great for roasting and stuffing.",
+          tags: ["Red", "Sweet", "Vitamins"],
+          badge: null,
+        },
+      ];
+
+      let cart = [];
+      let wishlist = [];
+      let currentModal = null;
+      let currentPage = 1;
+      const perPage = 8;
+      let filteredProducts = [...products];
+      let couponDiscount = 0;
+
+      /* ============ RENDER PRODUCTS ============ */
+      function renderProducts(list) {
+        const start = (currentPage - 1) * perPage;
+        const paged = list.slice(start, start + perPage);
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = paged
+          .map(
+            (p) => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      ${p.badge ? `<div class="pc-badge ${p.badge.includes("Sale") ? "orange" : "green"}">${p.badge}</div>` : ""}
+      <button class="pc-wish ${wishlist.includes(p.id) ? "liked" : ""}" onclick="event.stopPropagation();toggleWishItem(${p.id},this)" title="Wishlist">
+        <i class="ti ti-heart"></i>
+      </button>
+      <div class="pc-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <button class="pc-quickview" onclick="event.stopPropagation();openModal(${p.id})">
+          <i class="ti ti-eye" style="font-size:14px;"></i> Quick View
+        </button>
+      </div>
+      <div class="pc-info">
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-stars">${"★".repeat(p.stars)}${"☆".repeat(5 - p.stars)} <span style="color:#bbb;font-size:11px;">(${p.reviews})</span></div>
+        <div class="pc-price-row">
+          <div>
+            <span class="pc-price">$${p.price.toFixed(2)}</span>
+            ${p.oldPrice ? `<span class="pc-old">$${p.oldPrice.toFixed(2)}</span>` : ""}
+          </div>
+          <button class="pc-add" onclick="event.stopPropagation();addToCart(${p.id})" title="Add to Cart">
+            <i class="ti ti-shopping-cart" style="font-size:15px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  `,
+          )
+          .join("");
+        renderPagination(list.length);
+      }
+
+      function renderPagination(total) {
+        const pages = Math.ceil(total / perPage);
+        const pg = document.getElementById("pagination");
+        if (pages <= 1) {
+          pg.innerHTML = "";
+          return;
+        }
+        let html = "";
+        for (let i = 1; i <= pages; i++) {
+          html += `<button class="${i === currentPage ? "active" : ""}" onclick="goPage(${i})">${i}</button>`;
+        }
+        html += `<button onclick="goPage(${Math.min(currentPage + 1, pages)})"><i class="ti ti-arrow-right" style="font-size:13px;"></i></button>`;
+        pg.innerHTML = html;
+      }
+
+      function goPage(n) {
+        currentPage = n;
+        renderProducts(filteredProducts);
+        window.scrollTo({ top: 300, behavior: "smooth" });
+      }
+
+      function filterCat(cat, el) {
+        document
+          .querySelectorAll(".cat-pill")
+          .forEach((x) => x.classList.remove("active"));
+        el.classList.add("active");
+        currentPage = 1;
+        filteredProducts =
+          cat === "All"
+            ? [...products]
+            : products.filter((p) => p.category === cat);
+        renderProducts(filteredProducts);
+      }
+
+      /* ============ MODAL ============ */
+      function openModal(id) {
+        const p = products.find((x) => x.id === id);
+        if (!p) return;
+        currentModal = p;
+        document.getElementById("modalMainImg").src = p.img;
+        document.getElementById("modalName").innerHTML =
+          `${p.name}<span class="m-badge">In Stock</span>`;
+        document.getElementById("modalStars").textContent =
+          "★".repeat(p.stars) + "☆".repeat(5 - p.stars);
+        document.getElementById("modalReviews").textContent =
+          `${p.reviews} Reviews | SKU: EC-${100 + p.id}`;
+        document.getElementById("modalPrice").textContent =
+          `$${p.price.toFixed(2)}`;
+        document.getElementById("modalOldPrice").textContent = p.oldPrice
+          ? `$${p.oldPrice.toFixed(2)}`
+          : "";
+        const sb = document.getElementById("modalSaleBadge");
+        if (p.oldPrice) {
+          sb.textContent = `${Math.round((1 - p.price / p.oldPrice) * 100)}% OFF`;
+          sb.style.display = "inline-block";
+        } else sb.style.display = "none";
+        document.getElementById("modalDesc").textContent = p.desc;
+        document.getElementById("modalCat").textContent = p.category;
+        document.getElementById("modalTagsInline").textContent =
+          p.tags.join(", ");
+        document.getElementById("modalQty").value = 1;
+        document.getElementById("modalTags").innerHTML = p.tags
+          .map((t) => `<span>${t}</span>`)
+          .join("");
+        document.getElementById("modalThumbs").innerHTML = [p.img, p.img]
+          .map(
+            (im, i) =>
+              `<img src="${im}" class="${i === 0 ? "active" : ""}" onclick="this.parentNode.querySelectorAll('img').forEach(x=>x.classList.remove('active'));this.classList.add('active');document.getElementById('modalMainImg').src=this.src" alt="">`,
+          )
+          .join("");
+        const wb = document.getElementById("modalWishBtn");
+        wb.style.color = wishlist.includes(p.id) ? "#e53e3e" : "";
+        wb.style.borderColor = wishlist.includes(p.id) ? "#e53e3e" : "";
+        document.getElementById("modal").classList.add("show");
+        document.getElementById("overlay").classList.add("show");
+      }
+
+      function closeModal() {
+        document.getElementById("modal").classList.remove("show");
+        document.getElementById("overlay").classList.remove("show");
+      }
+
+      function changeQty(d) {
+        const inp = document.getElementById("modalQty");
+        inp.value = Math.max(1, parseInt(inp.value || 1) + d);
+      }
+
+      function addFromModal() {
+        if (!currentModal) return;
+        const qty = parseInt(document.getElementById("modalQty").value) || 1;
+        for (let i = 0; i < qty; i++) addToCartById(currentModal.id);
+        closeModal();
+        showToast(`${currentModal.name} added to cart!`);
+      }
+
+      function wishFromModal() {
+        if (!currentModal) return;
+        toggleWishItem(currentModal.id, null);
+        const wb = document.getElementById("modalWishBtn");
+        const liked = wishlist.includes(currentModal.id);
+        wb.style.color = liked ? "#e53e3e" : "";
+        wb.style.borderColor = liked ? "#e53e3e" : "";
+      }
+
+      /* ============ WISHLIST ============ */
+      function toggleWishItem(id, btn) {
+        const p = products.find((x) => x.id === id);
+        if (wishlist.includes(id)) {
+          wishlist = wishlist.filter((x) => x !== id);
+          if (btn) btn.classList.remove("liked");
+          showToast(`${p.name} removed from wishlist`);
+        } else {
+          wishlist.push(id);
+          if (btn) btn.classList.add("liked");
+          showToast(`${p.name} added to wishlist!`);
+        }
+        document.getElementById("wishBadge").textContent = wishlist.length;
+      }
+
+      function toggleWishlist() {
+        showToast(
+          wishlist.length
+            ? `Wishlist: ${wishlist.length} items`
+            : "Wishlist is empty",
+        );
+      }
+
+      /* ============ CART ============ */
+      function addToCart(id) {
+        addToCartById(id);
+        const p = products.find((x) => x.id === id);
+        showToast(`${p.name} added to cart!`);
+      }
+
+      function addToCartById(id) {
+        const p = products.find((x) => x.id === id);
+        const ex = cart.find((c) => c.id === id);
+        if (ex) ex.qty++;
+        else cart.push({ ...p, qty: 1 });
+        updateCartUI();
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((c) => c.id !== id);
+        updateCartUI();
+        renderCartItems();
+        renderCartTable();
+      }
+
+      function changeCartQty(id, d) {
+        const item = cart.find((c) => c.id === id);
+        if (!item) return;
+        item.qty = Math.max(1, item.qty + d);
+        updateCartUI();
+        renderCartItems();
+        renderCartTable();
+      }
+
+      function updateCartUI() {
+        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        const count = cart.reduce((s, c) => s + c.qty, 0);
+        document.getElementById("cartBadge").textContent = count;
+        document.getElementById("cartTotalHeader").textContent =
+          total.toFixed(2);
+        if (document.getElementById("cartTotalSidebar"))
+          document.getElementById("cartTotalSidebar").textContent =
+            total.toFixed(2);
+        if (document.getElementById("cartSubSidebar"))
+          document.getElementById("cartSubSidebar").textContent =
+            total.toFixed(2);
+        if (document.getElementById("cartCount2"))
+          document.getElementById("cartCount2").textContent = count;
+        document.getElementById("cartFooter").style.display = cart.length
+          ? "block"
+          : "none";
+      }
+
+      function renderCartItems() {
+        const el = document.getElementById("cartItems");
+        if (!cart.length) {
+          el.innerHTML = `<div class="cart-empty"><i class="ti ti-shopping-cart"></i><p style="font-size:14px;margin-top:8px;">Your cart is empty</p></div>`;
+          return;
+        }
+        el.innerHTML = cart
+          .map(
+            (item) => `
+    <div class="cart-item">
+      <img src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">$${(item.price * item.qty).toFixed(2)}</div>
+        <div class="ci-qty">
+          <button onclick="changeCartQty(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeCartQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-del" onclick="removeFromCart(${item.id})"><i class="ti ti-trash"></i></button>
+    </div>
+  `,
+          )
+          .join("");
+      }
+
+      function renderCartTable() {
+        const tbody = document.getElementById("cartTableBody");
+        if (!tbody) return;
+        const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        const discounted = subtotal - couponDiscount;
+        if (!cart.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:#aaa;">Your cart is empty. <a href="#" onclick="showPage('home')" style="color:#20b526;">Shop now</a></td></tr>`;
+        } else {
+          tbody.innerHTML = cart
+            .map(
+              (item) => `
+      <tr>
+        <td><img class="t-img" src="${item.img}" alt="${item.name}"></td>
+        <td><div class="t-name">${item.name}</div><div class="t-cat">${item.category}</div></td>
+        <td class="t-price">$${item.price.toFixed(2)}</td>
+        <td>
+          <div class="t-qty-ctrl">
+            <button onclick="changeCartQty(${item.id},-1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="changeCartQty(${item.id},1)">+</button>
+          </div>
+        </td>
+        <td class="t-price">$${(item.price * item.qty).toFixed(2)}</td>
+        <td><button class="t-del" onclick="removeFromCart(${item.id})"><i class="ti ti-x"></i></button></td>
+      </tr>
+    `,
+            )
+            .join("");
+        }
+        if (document.getElementById("csSubtotal"))
+          document.getElementById("csSubtotal").textContent =
+            `$${subtotal.toFixed(2)}`;
+        if (document.getElementById("csDiscount"))
+          document.getElementById("csDiscount").textContent =
+            `-$${couponDiscount.toFixed(2)}`;
+        if (document.getElementById("csTotal"))
+          document.getElementById("csTotal").textContent =
+            `$${Math.max(0, discounted).toFixed(2)}`;
+      }
+
+      function applyCoupon() {
+        const code = document
+          .getElementById("couponInput")
+          .value.trim()
+          .toUpperCase();
+        if (code === "FRESH10") {
+          couponDiscount = cart.reduce((s, c) => s + c.price * c.qty, 0) * 0.1;
+          showToast("Coupon applied! 10% discount");
+        } else if (code === "SAVE5") {
+          couponDiscount = 5;
+          showToast("Coupon applied! $5 off");
+        } else {
+          couponDiscount = 0;
+          showToast("Invalid coupon code");
+        }
+        renderCartTable();
+      }
+
+      function toggleCart() {
+        const sb = document.getElementById("cartSidebar");
+        const ov = document.getElementById("overlay");
+        if (sb.classList.contains("open")) {
+          sb.classList.remove("open");
+          ov.classList.remove("show");
+        } else {
+          renderCartItems();
+          sb.classList.add("open");
+          ov.classList.add("show");
+        }
+      }
+
+      function closeAll() {
+        document.getElementById("cartSidebar").classList.remove("open");
+        document.getElementById("overlay").classList.remove("show");
+        closeModal();
+      }
+
+      /* ============ PAGES ============ */
+      function showPage(page, navEl) {
+        document.getElementById("page-home").style.display = "none";
+        document.getElementById("page-cart-table").style.display = "none";
+        if (page === "home") {
+          document.getElementById("page-home").style.display = "block";
+        } else if (page === "cart-table") {
+          document.getElementById("page-cart-table").style.display = "block";
+          renderCartTable();
+        }
+        document
+          .querySelectorAll("nav a")
+          .forEach((a) => a.classList.remove("active"));
+        if (navEl) navEl.classList.add("active");
+      }
+
+      /* ============ MISC ============ */
+      function doSearch() {
+        const q = document
+          .getElementById("searchInput")
+          .value.toLowerCase()
+          .trim();
+        if (!q) {
+          filteredProducts = [...products];
+        } else {
+          filteredProducts = products.filter(
+            (p) =>
+              p.name.toLowerCase().includes(q) ||
+              p.category.toLowerCase().includes(q) ||
+              p.tags.some((t) => t.toLowerCase().includes(q)),
+          );
+        }
+        currentPage = 1;
+        renderProducts(filteredProducts);
+        showPage("home");
+        showToast(`Found ${filteredProducts.length} results`);
+        document
+          .getElementById("productsSection")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") doSearch();
+        });
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toastMsg").textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove("show"), 2800);
+      }
+
+      function checkout() {
+        if (!cart.length) {
+          showToast("Cart is empty!");
+          return;
+        }
+        showToast("Redirecting to checkout...");
+        setTimeout(closeAll, 800);
+      }
+
+      function subNews(e) {
+        e.preventDefault();
+        showToast("Successfully subscribed!");
+        e.target.reset();
+      }
+
+      function startCountdown() {
+        const end = new Date();
+        end.setDate(end.getDate() + 2);
+        end.setHours(end.getHours() + 18);
+        function upd() {
+          const diff = end - new Date();
+          if (diff <= 0) return;
+          const d = Math.floor(diff / 86400000),
+            h = Math.floor((diff % 86400000) / 3600000),
+            m = Math.floor((diff % 3600000) / 60000),
+            s = Math.floor((diff % 60000) / 1000);
+          document.getElementById("cdH").textContent = String(h).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("cdM").textContent = String(m).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("cdS").textContent = String(s).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("cdD").textContent = String(d).padStart(
+            2,
+            "0",
+          );
+        }
+        upd();
+        setInterval(upd, 1000);
+      }
+
+      renderProducts(filteredProducts);
+      startCountdown();
+    </script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
